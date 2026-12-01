@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Classroom IoT : accès à l'administration et à l'écran de suivi de la salle B12.">
+  <title>Smart Classroom IoT | Choix de l'espace</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <main class="portal">
+    <header class="intro">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> SMART CLASSROOM <span>IoT</span></div>
+      <p class="eyebrow">PLATEFORME DE GESTION ET DE SURVEILLANCE</p>
+      <h1>Bienvenue dans votre <span>Smart Classroom.</span></h1>
+      <p class="lead">Deux espaces, un seul système. Sélectionnez votre interface pour accéder aux informations de la salle B12.</p>
+      <div class="room-label"><span class="live-dot" aria-hidden="true"></span> Salle B12 <span class="room-separator">·</span> Supabase</div>
+    </header>
+    <section class="choices" aria-label="Choisir un espace">
+      <a class="choice" href="admin/index.html" aria-label="Accéder à l'espace administration">
+        <div class="choice-head"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></div><span class="tag">ACCÈS RESTREINT</span></div>
+        <h2>Administration</h2>
+        <p class="description">Gérez les étudiants, les enseignants, les séances, les accès RFID et l'historique des présences.</p>
+        <div class="features"><span>Gestion complète</span><span>Authentification admin</span><span>Contrôle des accès</span></div>
+        <div class="action">Ouvrir l'espace Admin <span aria-hidden="true">→</span></div>
+      </a>
+      <a class="choice" href="salle/index.html" aria-label="Accéder au tableau de bord de la salle B12">
+        <div class="choice-head"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 13l3-3 2 2 4-5 2 2"/></svg></div><span class="tag">LECTURE SEULE</span></div>
+        <h2>Salle B12</h2>
+        <p class="description">Consultez les étudiants présents, la séance en cours, la température et l'humidité du capteur DHT22.</p>
+        <div class="features"><span>Présence en direct</span><span>Température & humidité</span><span>Actualisation 10 s</span></div>
+        <div class="action">Voir le tableau de bord <span aria-hidden="true">→</span></div>
+      </a>
+    </section>
+    <footer>SMART CLASSROOM IoT <span>·</span> Même base de données Supabase <span>·</span> Accès selon les autorisations</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Smart Classroom - affichage en lecture seule des présences et de l'environnement de la salle B12">
+  <title>Smart Classroom | Écran de présence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">SMART CLASSROOM IoT</p>
+        <h1>Tableau de bord <span>— Salle B12</span></h1>
+        <p class="muted">Écran de suivi des présences et de l'environnement</p>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="home-nav-link" aria-label="Retour au choix des espaces">← Accueil</a>
+        <div id="connection-state" class="status"><span class="status-dot"></span><span id="connection-text">Non connecté</span></div>
+        <button id="logout" class="button button-secondary hidden" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <section id="setup-panel" class="panel auth-panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Connexion à Supabase</h2>
+      <p class="muted">Saisissez l'URL du projet et sa clé publique. N'utilisez jamais une clé secrète ou service_role.</p>
+      <form id="setup-form" class="form-grid">
+        <label>Project URL<input id="project-url" type="url" placeholder="https://votre-projet.supabase.co" required></label>
+        <label>Publishable / anon key<input id="project-key" type="text" placeholder="sb_publishable_..." autocomplete="off" required></label>
+        <button class="button button-primary" type="submit">Continuer</button>
+      </form>
+    </section>
+
+    <section id="login-panel" class="panel auth-panel hidden" aria-labelledby="login-title">
+      <h2 id="login-title">Connexion — Compte de consultation</h2>
+      <p class="muted">Ce compte doit être autorisé dans <code>dashboard_viewers</code> et ne disposer que des permissions de lecture nécessaires.</p>
+      <form id="login-form" class="form-grid">
+        <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+        <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-primary" type="submit">Afficher le dashboard</button>
+      </form>
+      <button id="change-config" type="button" class="button button-text">Modifier la configuration</button>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+    <main id="dashboard" class="hidden" aria-label="Tableau de bord de la salle B12">
+      <div class="toolbar">
+        <span id="now-clock" class="clock">—</span>
+        <span id="last-refresh" class="muted small">Dernière mise à jour : —</span>
+        <button id="refresh" class="button button-secondary" type="button">Actualiser</button>
+      </div>
+
+      <section class="stats" aria-label="Statistiques">
+        <article class="metric"><p>Étudiants inscrits</p><strong id="registered-count">—</strong></article>
+        <article class="metric"><p>Dans la salle</p><strong id="present-count">—</strong></article>
+        <article class="metric"><p>Hors de la salle</p><strong id="absent-count">—</strong></article>
+        <article class="metric"><p>Capacité de la salle</p><strong id="capacity-count">—</strong></article>
+      </section>
+
+      <section class="sensors" aria-label="Mesures d'environnement">
+        <article class="panel sensor">
+          <div class="sensor-top"><h2>Température</h2><span class="pill">DHT22</span></div>
+          <p class="reading"><strong id="temperature">—</strong><span>°C</span></p>
+          <p class="muted small" id="sensor-measured-at">En attente de mesure</p>
+        </article>
+        <article class="panel sensor">
+          <div class="sensor-top"><h2>Humidité relative</h2><span class="pill">DHT22</span></div>
+          <p class="reading"><strong id="humidity">—</strong><span>%</span></p>
+          <p class="muted small" id="sensor-status">Aucune mesure disponible</p>
+        </article>
+      </section>
+
+      <section class="panel session" aria-labelledby="session-title">
+        <div class="section-head"><h2 id="session-title">Séance en cours</h2><span id="session-badge" class="pill">Chargement</span></div>
+        <p id="subject" class="session-subject">—</p>
+        <p class="muted">Professeur : <strong id="teacher">—</strong></p>
+        <p class="muted">Début : <strong id="start-time">—</strong> · Fin : <strong id="end-time">—</strong></p>
+        <p class="countdown-label">Temps restant</p>
+        <p id="countdown" class="countdown">--:--:--</p>
+        <p id="next-session" class="muted small">Prochaine séance : —</p>
+      </section>
+
+      <section class="panel" aria-labelledby="attendance-title">
+        <div class="section-head"><h2 id="attendance-title">Étudiants présents</h2><span class="pill" id="attendance-label">0 étudiant</span></div>
+        <div class="table-scroll">
+          <table><thead><tr><th>Étudiant</th><th>Matricule</th><th>Heure d'entrée</th></tr></thead>
+          <tbody id="attendance-body"><tr><td colspan="3" class="empty">En attente des données...</td></tr></tbody></table>
+        </div>
+      </section>
+      <p class="footer-note">Affichage uniquement · Actualisation automatique toutes les 10 secondes · Les données proviennent de Supabase.</p>
+    </main>
+  </div>
+</body>
+</html>

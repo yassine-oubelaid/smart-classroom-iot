@@ -1,0 +1,396 @@
+ 
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- ===================================== -->
+  <!-- CONFIGURATION GENERALE DU SITE -->
+  <!-- ===================================== -->
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Smart Classroom IoT - Gestion intelligente des salles et des presences RFID"
+  >
+
+  <title>Smart Classroom | Administration</title>
+
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Bibliotheque officielle Supabase -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+    defer
+  ></script>
+
+  <!-- Configuration et modules JavaScript -->
+  <script src="js/config.js" defer></script>
+  <script src="js/attendance.js" defer></script>
+  <script src="js/students.js" defer></script>
+  <script src="js/teachers.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/classrooms.js" defer></script>
+  <script src="js/schedule.js" defer></script>
+  <script src="js/permissions.js" defer></script>
+
+  <!-- Initialisation principale : charger en dernier -->
+  <script src="js/app.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- ===================================== -->
+  <!-- 1. APPLICATION SMART CLASSROOM -->
+  <!-- ===================================== -->
+
+  <div class="app-container" id="app">
+
+    <!-- =================================== -->
+    <!-- 2. EN-TETE PRINCIPAL -->
+    <!-- =================================== -->
+
+    <header class="main-header">
+
+      <div class="header-info">
+
+        <h1>Smart Classroom</h1>
+
+        <p class="subtitle">
+          Salle B12 - Administration & Gestion des presences
+        </p>
+
+      </div>
+
+      <div class="header-actions">
+        <a href="../index.html" class="home-nav-link" aria-label="Retour au choix des espaces">← Accueil</a>
+
+        <span
+          id="connection-status"
+          class="connection-status disconnected"
+        >
+          Non connecté
+        </span>
+
+        <button
+          id="logout-btn"
+          class="btn btn-secondary hidden"
+          type="button"
+        >
+          Déconnexion
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- =================================== -->
+    <!-- 3. CONFIGURATION SUPABASE -->
+    <!-- =================================== -->
+
+    <section
+      id="config-section"
+      class="panel"
+    >
+
+      <div class="section-header">
+
+        <h2>Configuration Supabase</h2>
+
+        <p>
+          Connectez votre projet Smart Classroom
+          à la base de données.
+        </p>
+
+      </div>
+
+      <form id="config-form" class="form-grid">
+
+        <div class="form-group">
+
+          <label for="supabase-url">
+            Project URL
+          </label>
+
+          <input
+            type="url"
+            id="supabase-url"
+            placeholder="https://xxxxx.supabase.co"
+            autocomplete="url"
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="supabase-key">
+            Publishable Key
+          </label>
+
+          <input
+            type="text"
+            id="supabase-key"
+            placeholder="sb_publishable_..."
+            autocomplete="off"
+            required
+          >
+
+        </div>
+
+        <div class="form-group form-action">
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Connecter
+          </button>
+
+        </div>
+
+      </form>
+
+      <p class="form-help">
+        Utilisez uniquement la Publishable Key.
+        Ne saisissez jamais la Service Role Key.
+      </p>
+
+    </section>
+
+
+    <!-- =================================== -->
+    <!-- 4. AUTHENTIFICATION ADMIN -->
+    <!-- =================================== -->
+
+    <section
+      id="login-section"
+      class="panel hidden"
+    >
+
+      <div class="section-header">
+
+        <h2>Connexion Administrateur</h2>
+
+        <p>
+          Accès réservé aux administrateurs
+          autorisés du système.
+        </p>
+
+      </div>
+
+      <form id="login-form" class="form-grid">
+
+        <div class="form-group">
+
+          <label for="admin-email">
+            Adresse e-mail
+          </label>
+
+          <input
+            type="email"
+            id="admin-email"
+            placeholder="admin@example.com"
+            autocomplete="username"
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="admin-password">
+            Mot de passe
+          </label>
+
+          <input
+            type="password"
+            id="admin-password"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+            required
+          >
+
+        </div>
+
+        <div class="form-group form-action">
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Se connecter
+          </button>
+
+        </div>
+
+      </form>
+
+      <button
+        id="change-config-btn"
+        type="button"
+        class="btn btn-secondary"
+      >
+        Modifier la configuration
+      </button>
+
+    </section>
+
+
+    <!-- =================================== -->
+    <!-- 5. MESSAGES DU SYSTEME -->
+    <!-- =================================== -->
+
+    <div
+      id="notification"
+      class="notification hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+
+    <!-- =================================== -->
+    <!-- 6. ESPACE ADMINISTRATION -->
+    <!-- =================================== -->
+
+    <main
+      id="admin-section"
+      class="hidden"
+    >
+
+      <!-- Navigation principale -->
+
+      <nav
+        id="main-navigation"
+        class="navigation"
+        aria-label="Navigation principale"
+      >
+
+        <button
+          type="button"
+          class="nav-btn active"
+          data-page="dashboard"
+        >
+          Live Dashboard
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="students"
+        >
+          Étudiants
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="teachers"
+        >
+          Professeurs
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="subjects"
+        >
+          Matières
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="classrooms"
+        >
+          Salles
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="schedule"
+        >
+          Emploi du temps
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="permissions"
+        >
+          Autorisations
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn"
+          data-page="history"
+        >
+          Historique
+        </button>
+
+      </nav>
+
+
+      <!-- ================================= -->
+      <!-- 7. CONTENU DYNAMIQUE -->
+      <!-- ================================= -->
+
+      <section
+        id="page-content"
+        class="page-content"
+        aria-live="polite"
+      >
+
+        <!--
+          Le contenu de chaque page est affiche
+          ici par les modules JavaScript.
+
+          dashboard  : attendance.js
+          students   : students.js
+          teachers   : teachers.js
+          subjects   : subjects.js
+          classrooms: classrooms.js
+          schedule  : schedule.js
+          permissions: permissions.js
+          history    : attendance.js
+        -->
+
+      </section>
+
+    </main>
+
+
+    <!-- =================================== -->
+    <!-- 8. PIED DE PAGE -->
+    <!-- =================================== -->
+
+    <footer class="main-footer">
+
+      <p>
+        Smart Classroom IoT
+        <span class="footer-separator">|</span>
+        Salle B12
+        <span class="footer-separator">|</span>
+        Gestion intelligente des présences
+      </p>
+
+      <p>
+        ESP32 - RFID - Supabase
+      </p>
+
+    </footer>
+
+  </div>
+
+</body>
+</html>

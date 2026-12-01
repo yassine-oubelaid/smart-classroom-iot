@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "author": "Yassin Oubelaid",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 144, "left": 43.24, "attrs": {} },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -354.64,
+      "left": -519.65,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -70.8, "left": -505, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -45.6,
+      "left": -583.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -387.2,
+      "left": -205.6,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -70.8,
+      "left": -457,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -250.6,
+      "left": -708.6,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -4.8,
+      "left": -461.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -4.8,
+      "left": -509.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -153.3,
+      "left": -811.8,
+      "attrs": { "temperature": "24", "humidity": "50" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light1",
+      "top": -176.4,
+      "left": 378.2,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r1",
+      "top": -110.4,
+      "left": 373.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light2",
+      "top": -176.4,
+      "left": 464.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r2",
+      "top": -148.8,
+      "left": 412.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light3",
+      "top": -176.4,
+      "left": 551,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r3",
+      "top": -110.4,
+      "left": 460.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light4",
+      "top": -214.8,
+      "left": 416.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r4",
+      "top": -148.8,
+      "left": 498.65,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light5",
+      "top": -214.8,
+      "left": 503,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r5",
+      "top": -110.4,
+      "left": 546.65,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light6",
+      "top": -214.8,
+      "left": 589.4,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "light_r6",
+      "top": -148.8,
+      "left": 585.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "light_pot",
+      "top": -250.9,
+      "left": 297.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "light_pir",
+      "top": -149.6,
+      "left": 655.02,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "fire_mq2",
+      "top": 425.1,
+      "left": -626.6,
+      "attrs": { "ppm": "400" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "fire_relay",
+      "top": 508.2,
+      "left": -617.6,
+      "rotate": 180,
+      "attrs": { "transistor": "npn" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fire_emergency",
+      "top": 591.8,
+      "left": -604.8,
+      "attrs": { "color": "red", "label": "EMERGENCY", "key": "E", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fire_reset",
+      "top": 668.6,
+      "left": -604.8,
+      "attrs": { "color": "green", "label": "RESET", "key": "R", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fire_alert_led",
+      "top": 709.6,
+      "left": -507.4,
+      "rotate": 270,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "fire_alert_resistor",
+      "top": 724.25,
+      "left": -471.8,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "fire_alarm_buzzer",
+      "top": 753.9,
+      "left": -530.7,
+      "rotate": 270,
+      "attrs": { "volume": "0.8" }
+    },
+    { "type": "wokwi-potentiometer", "id": "co2_pot", "top": 200.3, "left": 566.2, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "co2_label",
+      "top": 76.8,
+      "left": 691.2,
+      "attrs": { "text": "PARTIE 04 : CO2 simule (400-2500 ppm) | LCD dedie (0x26)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "co2_vent_led",
+      "top": 284.4,
+      "left": 695,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "co2_vent_resistor",
+      "top": 349,
+      "left": 690.35,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "co2_buzzer",
+      "top": 309.6,
+      "left": 779.4,
+      "attrs": { "volume": "0.25" }
+    },
+    { "type": "wokwi-servo", "id": "co2_window_servo", "top": 372.4, "left": 902.4, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "title01",
+      "top": -451.2,
+      "left": -499.2,
+      "attrs": { "text": "PARTIE 01 : RFID + DHT22 | LCD acces dedie (0x27)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title02",
+      "top": -360,
+      "left": 720,
+      "attrs": { "text": "PARTIE 02 : Eclairage intelligent" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title03",
+      "top": 374.4,
+      "left": -758.4,
+      "attrs": { "text": "PARTIE 03 : Alarme INCENDIE (LED/buzzer dedies)" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd_co2",
+      "top": 121.6,
+      "left": 677.6,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x26" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rfid1:3.3V", "esp:3V3", "red", [ "v9.6", "h412.8", "v336" ] ],
+    [ "rfid1:RST", "esp:21", "green", [ "v19.2", "h585.6", "v374.4" ] ],
+    [ "rfid1:GND", "esp:GND.2", "black", [ "v28.8", "h585.6", "v316.8" ] ],
+    [ "rfid1:MISO", "esp:19", "green", [ "v38.4", "h595.2", "v374.4" ] ],
+    [ "rfid1:MOSI", "esp:23", "green", [ "v48", "h595.2", "v307.2" ] ],
+    [ "rfid1:SCK", "esp:18", "green", [ "v57.6", "h595.2", "v364.8" ] ],
+    [ "rfid1:SDA", "esp:5", "green", [ "v67.2", "h595.2", "v364.8" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "v211.2", "h585.6", "v192" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "v201.6", "h585.7", "v220.8", "h76.8", "v28.8" ] ],
+    [ "servo1:PWM", "esp:13", "green", [ "v192", "h585.8", "v220.8" ] ],
+    [ "bz1:2", "esp:27", "blue", [ "h-0.4", "v28.8", "h528", "v201.6", "h57.6" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v38.4", "h566.4", "v220.8" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "led1:A", "r2:1", "green", [ "v0" ] ],
+    [ "esp:16", "r1:2", "green", [ "h76.8", "v-249.6", "h-652.8" ] ],
+    [ "esp:17", "r2:2", "green", [ "h96", "v-220.8", "h-720" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v86.4", "h480.4", "v220.8", "h38.4", "v19.2" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v67.2", "h442", "v240", "h28.8", "v19.2" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "v163.2", "h720", "v38.4" ] ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "blue",
+      [ "v19.2", "h0.1", "v144", "h720", "v240", "h220.8", "v-76.8" ]
+    ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v28.8", "v124.8", "h710.4", "v182.4" ] ],
+    [ "light_pot:VCC", "esp:3V3", "red", [ "v19.2", "h-288.8", "v297.6", "h-9.75" ] ],
+    [ "light_pot:SIG", "esp:34", "blue", [ "v9.6", "h-442", "v384" ] ],
+    [ "light_pir:VCC", "esp:3V3", "red", [ "h-825.6", "v211.2" ] ],
+    [ "light_pir:OUT", "esp:35", "purple", [ "v9.6", "h-844.94", "v249.6" ] ],
+    [ "fire_mq2:VCC", "esp:5V", "red", [ "h432", "v-125.7" ] ],
+    [ "fire_mq2:AOUT", "esp:VP", "purple", [ "h412.8", "v-249.6" ] ],
+    [ "fire_relay:VCC", "esp:5V", "red", [ "h451.2", "v-192", "h57.6", "v-9.6" ] ],
+    [ "fire_relay:IN", "esp:15", "orange", [ "h652.8", "v-211", "h-19.2" ] ],
+    [ "fire_emergency:1.r", "esp:VN", "blue", [ "h374.6", "v-403.2" ] ],
+    [ "fire_reset:1.r", "esp:0", "cyan", [ "h710.6", "v-384" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "v-19.2", "h412.8", "v537.6", "h-67.2" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-19.2", "v268.9", "h230.4", "v403.2", "h19.2", "v19.2" ] ],
+    [ "lcd1:SDA", "esp:25", "blue", [ "h-9.6", "v249.8", "h230.4", "v336" ] ],
+    [ "lcd1:SCL", "esp:26", "cyan", [ "v230.7", "h230.4", "v355.2" ] ],
+    [ "esp:15", "fire_alert_resistor:1", "green", [ "h38.4", "v393.6", "h-595.2" ] ],
+    [ "fire_alarm_buzzer:1", "esp:12", "red", [ "h307.2", "v-518.4", "h191.85" ] ],
+    [ "co2_pot:VCC", "esp:3V3", "red", [ "v115.2", "h-816.8", "v-211.2" ] ],
+    [ "co2_pot:GND", "esp:GND.2", "black", [ "v19.2", "h-268.8", "v-115.2" ] ],
+    [ "co2_pot:SIG", "esp:32", "orange", [ "v105.6", "h-797.2", "v-144", "h239.85" ] ],
+    [
+      "esp:14",
+      "co2_vent_resistor:1",
+      "blue",
+      [ "h-19.05", "v-9.6", "h-240", "v124.8", "h931.2" ]
+    ],
+    [ "co2_vent_resistor:2", "co2_vent_led:A", "blue", [] ],
+    [ "co2_vent_led:C", "esp:GND.2", "black", [ "h-450.8", "v-172.8" ] ],
+    [ "co2_buzzer:1", "esp:22", "purple", [ "v9.6", "h-460.8", "v-211.2" ] ],
+    [ "co2_buzzer:2", "esp:GND.2", "black", [ "v19.2", "h-480.4", "v-240" ] ],
+    [ "co2_window_servo:PWM", "esp:33", "orange", [ "h-1123.2", "v-211" ] ],
+    [ "co2_window_servo:V+", "esp:5V", "red", [] ],
+    [ "co2_window_servo:GND", "esp:GND.2", "black", [ "h-547.2", "v-259.2" ] ],
+    [ "lcd_co2:VCC", "esp:5V", "red", [ "h-28.8", "v-172.7", "h-835.2", "v355.2" ] ],
+    [ "lcd_co2:SDA", "esp:25", "blue", [ "h-38.4", "v-172.6", "h-816", "v249.6" ] ],
+    [ "lcd_co2:SCL", "esp:26", "cyan", [ "h-48", "v-172.5", "h-787.2", "v249.6", "h201.45" ] ],
+    [ "fire_alert_resistor:2", "fire_alert_led:A", "green", [ "h0" ] ],
+    [ "fire_mq2:GND", "esp:GND.1", "black", [ "h403.2", "v-164" ] ],
+    [ "fire_relay:GND", "esp:GND.1", "black", [ "h441.6", "v-239.6" ] ],
+    [ "fire_emergency:2.r", "esp:GND.1", "black", [ "h441.8", "v-326.2" ] ],
+    [ "fire_reset:2.r", "esp:GND.1", "black", [ "h432.2", "v-403" ] ],
+    [ "fire_alert_led:C", "esp:GND.1", "black", [ "h355.2", "v-442", "h67.2" ] ],
+    [ "fire_alarm_buzzer:2", "esp:GND.1", "black", [ "h326.4", "v-191.6" ] ],
+    [ "light4:C", "light1:C", "black", [ "v48", "h-38.4" ] ],
+    [ "light2:C", "light4:C", "black", [ "v9.6", "h-48" ] ],
+    [ "light5:C", "light2:C", "black", [ "v48", "h-38" ] ],
+    [ "light6:C", "light3:C", "black", [ "v48", "h-38" ] ],
+    [ "light3:C", "light5:C", "black", [ "v9.6", "h-47.6" ] ],
+    [ "light1:A", "light_r1:1", "green", [ "v0" ] ],
+    [ "light4:A", "light_r2:1", "green", [ "v0" ] ],
+    [ "light2:A", "light_r3:1", "green", [ "v0" ] ],
+    [ "light5:A", "light_r4:1", "green", [ "v0" ] ],
+    [ "light3:A", "light_r5:1", "green", [ "v0" ] ],
+    [ "light_r6:1", "light6:A", "green", [ "h0" ] ],
+    [ "light1:C", "esp:GND.2", "black", [ "v9.6", "h-134", "v182.4", "h-115.2" ] ],
+    [ "light_r2:2", "light_r1:2", "green", [ "v46.8", "h-38.4" ] ],
+    [ "light_r3:2", "light_r1:2", "green", [ "v8.4", "h-48", "h-38.4" ] ],
+    [ "light_r4:2", "light_r3:2", "green", [ "v46.8", "h-38.4" ] ],
+    [ "light_r5:2", "light_r3:2", "green", [ "v8.4", "h-86.4" ] ],
+    [ "light_r6:2", "light_r5:2", "green", [ "v46.8", "h-38.4" ] ],
+    [ "light_r1:2", "esp:2", "green", [ "v8.4", "h-134.4", "v364.8", "v9.6" ] ],
+    [ "light_pir:GND", "esp:GND.2", "black", [ "v19.2", "h-470.66", "v172.8" ] ],
+    [ "light_pot:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "lcd_co2:GND", "esp:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,20 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Web dependencies
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.h
+credentials.json
